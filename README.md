@@ -529,6 +529,10 @@ INICIAR_BACKEND.bat
 
 También puede iniciarse manualmente desde la carpeta del backend utilizando Maven Wrapper.
 
+**Java:** el backend y la compilación de la app funcionan con **Java 21 o superior** (probado con 21 y 25).
+`INICIAR_BACKEND.bat` y `EJECUTAR_TESTS_BACKEND.bat` buscan solos un JDK adecuado (`BUSCAR_JAVA.bat`): primero el que ya
+esté en `JAVA_HOME`, luego la carpeta `.jdks`, el JDK de Android Studio y las instalaciones habituales.
+
 El backend necesita el archivo local:
 
 ```text

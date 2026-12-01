@@ -19,55 +19,20 @@ if not exist "src\main\resources\application-local.properties" (
     exit /b 1
 )
 
-echo Buscando Java 21...
+echo Buscando Java 21 o superior...
 echo.
 
-set "JAVA_HOME="
-
-REM JDK usado actualmente en el PC de desarrollo
-if exist "%USERPROFILE%\.jdks\ms-21.0.10\bin\java.exe" (
-    set "JAVA_HOME=%USERPROFILE%\.jdks\ms-21.0.10"
-)
-
-REM Buscar cualquier JDK 21 instalado por Android Studio / JetBrains
-if not defined JAVA_HOME (
-    for /d %%D in ("%USERPROFILE%\.jdks\*21*") do (
-        if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
-    )
-)
-
-REM Microsoft OpenJDK 21
-if not defined JAVA_HOME (
-    for /d %%D in ("%ProgramFiles%\Microsoft\jdk-21*") do (
-        if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
-    )
-)
-
-REM Oracle / OpenJDK 21
-if not defined JAVA_HOME (
-    for /d %%D in ("%ProgramFiles%\Java\jdk-21*") do (
-        if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
-    )
-)
-
-REM Eclipse Temurin / Adoptium 21
-if not defined JAVA_HOME (
-    for /d %%D in ("%ProgramFiles%\Eclipse Adoptium\jdk-21*") do (
-        if exist "%%~fD\bin\java.exe" set "JAVA_HOME=%%~fD"
-    )
-)
+call "%~dp0BUSCAR_JAVA.bat"
 
 if not defined JAVA_HOME (
     echo ==========================================
-    echo ERROR: NO SE ENCONTRO JAVA 21
+    echo ERROR: NO SE ENCONTRO JAVA 21 O SUPERIOR
     echo ==========================================
     echo.
-    echo Este backend requiere Java 21.
-    echo No se utilizara automaticamente el Java
-    echo incluido con Android Studio si es Java 25.
-    echo.
-    echo Instala o selecciona un JDK 21 y vuelve
-    echo a ejecutar este archivo.
+    echo Este backend funciona con Java 21 o superior
+    echo ^(probado con Java 21 y Java 25^).
+    echo Instala o selecciona uno y vuelve a ejecutar
+    echo este archivo.
     echo.
     pause
     exit /b 1
@@ -92,7 +57,7 @@ echo el backend estara disponible en:
 echo http://localhost:8080/eventos
 echo.
 
-call mvnw.cmd spring-boot:run
+call ".\mvnw.cmd" spring-boot:run
 
 echo.
 echo El backend se detuvo.

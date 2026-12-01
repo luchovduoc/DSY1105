@@ -16,7 +16,10 @@
     <name>dsy1105-backend</name>
 
     <properties>
+        <!-- Nivel de Java al que se compila (21). Se puede ejecutar con Java 21 o superior: probado con 21 y 25 -->
         <java.version>21</java.version>
+        <!-- Kotlin 2.2 reconoce Java 25; la version 1.9 que trae Spring Boot por defecto no -->
+        <kotlin.version>2.2.20</kotlin.version>
     </properties>
 
     <dependencies>
