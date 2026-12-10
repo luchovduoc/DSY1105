@@ -16,4 +16,7 @@ object DatosSemilla {
 
     const val ACTIVACIONES_NOMBRE = "Activaciones Demo"
     const val ACTIVACIONES_EMAIL = "activaciones@agencia.cl"
+
+    const val MARKETING_NOMBRE = "Marketing Demo"
+    const val MARKETING_EMAIL = "marketing@agencia.cl"
 } // fin object DatosSemilla

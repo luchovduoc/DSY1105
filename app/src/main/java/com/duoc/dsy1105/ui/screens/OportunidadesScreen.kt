@@ -117,7 +117,7 @@ fun OportunidadesScreen(
                 Text(
                     text = if (filtros.hayFiltros) "Ninguna oportunidad coincide con la búsqueda" else when (perfil) {
                         Perfil.EJECUTIVO -> "No tienes oportunidades asignadas"
-                        Perfil.ACTIVACIONES -> "No hay oportunidades confirmadas"
+                        Perfil.ACTIVACIONES, Perfil.MARKETING -> "No hay oportunidades confirmadas"
                         else -> "No hay oportunidades registradas"
                     },
                     style = MaterialTheme.typography.bodyMedium

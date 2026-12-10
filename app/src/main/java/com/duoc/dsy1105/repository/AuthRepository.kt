@@ -55,6 +55,7 @@ class AuthRepository(context: Context) {
         crearSiNoExiste(DatosSemilla.SUPERVISOR_NOMBRE, DatosSemilla.SUPERVISOR_EMAIL, Perfil.SUPERVISOR)
         crearSiNoExiste(DatosSemilla.EJECUTIVO_NOMBRE, DatosSemilla.EJECUTIVO_EMAIL, Perfil.EJECUTIVO)
         crearSiNoExiste(DatosSemilla.ACTIVACIONES_NOMBRE, DatosSemilla.ACTIVACIONES_EMAIL, Perfil.ACTIVACIONES)
+        crearSiNoExiste(DatosSemilla.MARKETING_NOMBRE, DatosSemilla.MARKETING_EMAIL, Perfil.MARKETING)
     } // fin asegurarUsuariosDemo
 
     private suspend fun crearSiNoExiste(nombre: String, email: String, perfil: Perfil) {

@@ -41,11 +41,9 @@ object EstadosOportunidad {
 enum class Perfil(val etiqueta: String) {
     EJECUTIVO("Ejecutivo Comercial"),
     SUPERVISOR("Supervisor Comercial"),
-    ACTIVACIONES("Gestión de Activaciones");
-
-    // EN PAUSA: MARKETING("Marketing") fue el tercer perfil del caso. La lámina del profesor lo
-    // reemplaza por "Gestión de Activaciones". Para volver atrás: descomentar esta línea y
-    // revisar los `when` de abajo, que cubren los tres perfiles.
+    ACTIVACIONES("Gestión de Activaciones"),
+    // Marketing (anexo del caso): consulta las confirmadas y agrega observaciones; no edita datos ni ve contactos
+    MARKETING("Marketing");
 
     // ---------- Usuarios ----------
 
@@ -73,13 +71,13 @@ enum class Perfil(val etiqueta: String) {
 
     /**
      * Ejecutivo: solo las suyas. Supervisor: todas.
-     * Gestión de Activaciones: solo las confirmadas (ahí hay algo que coordinar).
+     * Gestión de Activaciones y Marketing: solo las confirmadas (ahí hay algo que coordinar).
      */
     fun puedeVerOportunidad(estado: String, responsableId: Long, usuarioId: Long): Boolean =
         when (this) {
             SUPERVISOR -> true
             EJECUTIVO -> esResponsable(responsableId, usuarioId)
-            ACTIVACIONES -> estado == EstadosOportunidad.CONFIRMADA
+            ACTIVACIONES, MARKETING -> estado == EstadosOportunidad.CONFIRMADA
         }
 
     /** Ejecutivo: las suyas. Supervisor: todas (puede corregir datos). Activaciones: no. */
@@ -87,12 +85,13 @@ enum class Perfil(val etiqueta: String) {
         when (this) {
             SUPERVISOR -> true
             EJECUTIVO -> esResponsable(responsableId, usuarioId)
-            ACTIVACIONES -> false
+            ACTIVACIONES, MARKETING -> false
         }
 
-    /** Las observaciones de una oportunidad las editan quienes pueden editarla. */
+    /** Las observaciones las editan quienes pueden editar la oportunidad y, además, Marketing en las confirmadas. */
     fun puedeEditarObservaciones(estado: String, responsableId: Long, usuarioId: Long): Boolean =
-        puedeEditarOportunidad(responsableId, usuarioId)
+        puedeEditarOportunidad(responsableId, usuarioId) ||
+            (this == MARKETING && estado == EstadosOportunidad.CONFIRMADA)
 
     /**
      * El ejecutivo elimina las suyas y el supervisor cualquiera (igual que puede corregirlas).
@@ -102,7 +101,7 @@ enum class Perfil(val etiqueta: String) {
         when (this) {
             SUPERVISOR -> true
             EJECUTIVO -> esResponsable(responsableId, usuarioId)
-            ACTIVACIONES -> false
+            ACTIVACIONES, MARKETING -> false
         }
 
     /** Registrar una accion de seguimiento exige poder gestionar la oportunidad. */
@@ -150,10 +149,10 @@ enum class Perfil(val etiqueta: String) {
 
 
     // ---------- Contactos ----------
-    // Gestión de Activaciones no gestiona contactos comerciales: no ve este modulo
+    // Gestión de Activaciones y Marketing no gestionan contactos comerciales: no ven este modulo
 
     val puedeVerContactos: Boolean
-        get() = this != ACTIVACIONES
+        get() = this == EJECUTIVO || this == SUPERVISOR
 
     val puedeCrearContactos: Boolean
         get() = this == EJECUTIVO
@@ -171,7 +170,7 @@ enum class Perfil(val etiqueta: String) {
             SUPERVISOR -> true
             // EN PAUSA (el creador elimina lo suyo): EJECUTIVO -> esResponsable(creadoPorId, usuarioId)
             EJECUTIVO -> false
-            ACTIVACIONES -> false
+            ACTIVACIONES, MARKETING -> false
         }
 
     // Un usuarioId en 0 significa "sin sesión": nunca es responsable de nada

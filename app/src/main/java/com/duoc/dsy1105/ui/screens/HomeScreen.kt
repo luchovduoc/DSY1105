@@ -277,5 +277,8 @@ private fun accesosDelPerfil(perfil: Perfil?): List<Triple<String, String, Strin
             Triple("Activaciones", "Programa la activación y asigna su responsable", "activaciones"),
             Triple("Resultados", "Registra el resultado y su evidencia", "resultados")
         )
+        Perfil.MARKETING -> listOf(
+            Triple("Oportunidades confirmadas", "Consulta las confirmadas y agrega observaciones para la activación", "oportunidades")
+        )
         null -> emptyList()
     }

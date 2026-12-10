@@ -108,6 +108,7 @@ Perfiles disponibles:
 - Ejecutivo Comercial
 - Supervisor Comercial
 - Gestión de Activaciones
+- Marketing
 
 ---
 
@@ -641,6 +642,13 @@ ejecutivo@agencia.cl
 
 ```text
 activaciones@agencia.cl
+12345
+```
+
+## Marketing
+
+```text
+marketing@agencia.cl
 12345
 ```
 

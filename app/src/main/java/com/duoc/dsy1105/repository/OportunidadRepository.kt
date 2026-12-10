@@ -101,23 +101,14 @@ class OportunidadRepository(context: Context) {
                 )
             }
 
-            /*
-            // EN PAUSA (perfil Marketing):
-            // editaba solo materiales y observaciones
-            // de las oportunidades confirmadas.
-
-            perfil.puedeEditarMateriales &&
-                perfil.puedeVerOportunidad(
-                    actual.estado,
-                    actual.responsableId,
-                    solicitante.id
-                ) -> {
-                    actual.copy(
-                        materiales = oportunidad.materiales,
-                        observaciones = oportunidad.observaciones
-                    )
-                }
-            */
+            // Marketing: solo las observaciones de las oportunidades confirmadas
+            perfil.puedeEditarObservaciones(
+                actual.estado,
+                actual.responsableId,
+                solicitante.id
+            ) -> {
+                actual.copy(observaciones = oportunidad.observaciones)
+            }
 
             else -> {
                 return MENSAJE_SIN_PERMISO

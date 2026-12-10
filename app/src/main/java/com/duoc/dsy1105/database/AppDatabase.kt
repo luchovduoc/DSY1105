@@ -69,6 +69,13 @@ abstract class AppDatabase : RoomDatabase() {
                                 email = DatosSemilla.ACTIVACIONES_EMAIL,
                                 perfil = Perfil.ACTIVACIONES.etiqueta
                             )
+
+                            insertarUsuarioSiNoExiste(
+                                db = db,
+                                nombre = DatosSemilla.MARKETING_NOMBRE,
+                                email = DatosSemilla.MARKETING_EMAIL,
+                                perfil = Perfil.MARKETING.etiqueta
+                            )
                         }
                     })
                     // Los datos de esta aplicación son de demostración.

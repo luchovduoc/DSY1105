@@ -29,7 +29,9 @@ class PerfilTest : StringSpec({
             Caso("ejecutivo sobre una sin responsable", Perfil.EJECUTIVO, 0, 5, EstadosOportunidad.PENDIENTE, false, false, false),
             Caso("supervisor sobre la de cualquiera", Perfil.SUPERVISOR, 7, 5, EstadosOportunidad.PENDIENTE, true, true, true),
             Caso("activaciones sobre una confirmada", Perfil.ACTIVACIONES, 7, 5, EstadosOportunidad.CONFIRMADA, true, false, false),
-            Caso("activaciones sobre una no confirmada", Perfil.ACTIVACIONES, 7, 5, EstadosOportunidad.PENDIENTE, false, false, false)
+            Caso("activaciones sobre una no confirmada", Perfil.ACTIVACIONES, 7, 5, EstadosOportunidad.PENDIENTE, false, false, false),
+            Caso("marketing sobre una confirmada", Perfil.MARKETING, 7, 5, EstadosOportunidad.CONFIRMADA, true, false, false),
+            Caso("marketing sobre una no confirmada", Perfil.MARKETING, 7, 5, EstadosOportunidad.PENDIENTE, false, false, false)
         )
 
         casos.forEach { c ->
@@ -41,9 +43,16 @@ class PerfilTest : StringSpec({
         }
     }
 
+    "marketing agrega observaciones solo en las confirmadas y no ve contactos" {
+        Perfil.MARKETING.puedeEditarObservaciones(EstadosOportunidad.CONFIRMADA, 7, 5) shouldBe true
+        Perfil.MARKETING.puedeEditarObservaciones(EstadosOportunidad.PENDIENTE, 7, 5) shouldBe false
+        Perfil.MARKETING.puedeEditarOportunidad(7, 5) shouldBe false
+        Perfil.MARKETING.puedeVerContactos shouldBe false
+    }
+
     "un texto de perfil desconocido se trata como Ejecutivo, nunca como supervisor" {
         Perfil.desdeEtiqueta("Administrador") shouldBe Perfil.EJECUTIVO
-        Perfil.desdeEtiqueta("Marketing") shouldBe Perfil.EJECUTIVO // perfil en pausa
+        Perfil.desdeEtiqueta("Marketing") shouldBe Perfil.MARKETING
         Perfil.desdeEtiqueta("supervisor comercial") shouldBe Perfil.EJECUTIVO // distingue mayusculas
         Perfil.desdeEtiqueta("") shouldBe Perfil.EJECUTIVO
 
