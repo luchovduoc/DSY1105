@@ -28,7 +28,7 @@ data class OportunidadUiState(
     val latitud: Double? = null,
     val longitud: Double? = null,
     val responsableId: Long = 0, // Quién es el responsable (0 = sin asignar)
-    // EN PAUSA (perfil Marketing): val materiales: String = "", // Lo que registra Marketing
+    // EN PAUSA (materiales de Marketing): val materiales: String = "", // Lo que registra Marketing
     val eventoId: Long = 0, // evento asociado (0 = sin evento)
     val organizacionId: Long = 0, // organización asociada (opcional, 0 = ninguna)
     val contactoId: Long = 0, // contacto asociado (opcional, 0 = ninguno)

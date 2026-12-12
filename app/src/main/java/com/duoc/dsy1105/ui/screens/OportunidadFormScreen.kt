@@ -73,7 +73,7 @@ fun OportunidadFormScreen(
         if (esEdicion) perfil.puedeEditarObservaciones(estado.estado, estado.responsableId, usuarioId)
         else perfil.puedeCrearOportunidades
         )
-    // EN PAUSA (perfil Marketing): val puedeEditarMateriales = esEdicion && perfil?.puedeEditarMateriales == true
+    // EN PAUSA (materiales de Marketing): val puedeEditarMateriales = esEdicion && perfil?.puedeEditarMateriales == true
     // El estado lo gestiona el supervisor (el ejecutivo pasa a En gestion al registrar su primera gestion)
     val puedeCambiarEstado = perfil?.puedeCambiarEstado == true
     val puedeAsignarResponsable = esEdicion && perfil?.puedeAsignarResponsable == true
@@ -334,7 +334,7 @@ fun OportunidadFormScreen(
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            // EN PAUSA (perfil Marketing): aviso "Como Marketing puedes registrar materiales y observaciones"
+            // EN PAUSA (materiales de Marketing): aviso "Como Marketing puedes registrar materiales y observaciones"
 
             // Error general (por ejemplo, falta de permiso al guardar)
             estado.error?.let {
@@ -600,7 +600,7 @@ fun OportunidadFormScreen(
                 minLines = 2
             )
 
-            // EN PAUSA (perfil Marketing): campo de materiales
+            // EN PAUSA (materiales de Marketing): campo de materiales
             // OutlinedTextField(
             //     value = estado.materiales,
             //     onValueChange = { viewModel.onMaterialesChange(it) },

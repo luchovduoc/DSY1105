@@ -140,7 +140,7 @@ class OportunidadViewModel @JvmOverloads constructor(
     fun onObservacionesChange(v: String) =
         _estado.update { it.copy(observaciones = v) }
 
-    // EN PAUSA (perfil Marketing): materiales
+    // EN PAUSA (materiales de Marketing): materiales
     // fun onMaterialesChange(v: String) =
     //     _estado.update { it.copy(materiales = v) }
 
@@ -218,7 +218,7 @@ class OportunidadViewModel @JvmOverloads constructor(
             latitud = a.latitud,
             longitud = a.longitud,
             responsableId = a.responsableId,
-            // EN PAUSA (perfil Marketing): materiales = a.materiales,
+            // EN PAUSA (materiales de Marketing): materiales = a.materiales,
             eventoId = a.eventoId,
             organizacionId = a.organizacionId,
             contactoId = a.contactoId
@@ -267,7 +267,7 @@ class OportunidadViewModel @JvmOverloads constructor(
                             latitud = entity.latitud,
                             longitud = entity.longitud,
                             responsableId = entity.responsableId,
-                            // EN PAUSA (perfil Marketing): materiales = entity.materiales,
+                            // EN PAUSA (materiales de Marketing): materiales = entity.materiales,
                             eventoId = entity.eventoId,
                             organizacionId = entity.organizacionId,
                             contactoId = entity.contactoId

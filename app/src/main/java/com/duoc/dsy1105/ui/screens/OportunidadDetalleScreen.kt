@@ -165,7 +165,7 @@ fun OportunidadDetalleScreen(
                     usuarios.find { it.id == oportunidad.responsableId }?.nombre ?: "Sin asignar"
                 )
 
-                // EN PAUSA (perfil Marketing): materiales
+                // EN PAUSA (materiales de Marketing): materiales
                 // if (oportunidad.materiales.isNotEmpty()) {
                 //     InfoRow("Materiales", oportunidad.materiales)
                 // }

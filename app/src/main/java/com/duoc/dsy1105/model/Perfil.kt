@@ -65,7 +65,7 @@ enum class Perfil(val etiqueta: String) {
     val puedeCambiarEstado: Boolean
         get() = this == SUPERVISOR
 
-    // EN PAUSA (perfil Marketing): los materiales de la activación.
+    // EN PAUSA (materiales de Marketing): los materiales de la activación.
     // val puedeEditarMateriales: Boolean
     //     get() = this == MARKETING || this == SUPERVISOR
 
