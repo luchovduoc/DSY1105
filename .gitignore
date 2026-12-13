@@ -18,3 +18,10 @@ local.properties
 *.keystore
 
 keystore.properties
+
+# Keystore académico DSY1105 requerido para la entrega
+!keystore/dsy1105-release.jks
+
+# Archivos auxiliares generados con el APK release
+app/release/baselineProfiles/
+app/release/output-metadata.json
