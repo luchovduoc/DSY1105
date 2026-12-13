@@ -31,6 +31,8 @@ import com.duoc.dsy1105.ui.screens.ResultadosScreen
 import com.duoc.dsy1105.ui.screens.SeguimientoFormScreen
 import com.duoc.dsy1105.ui.screens.UsuariosScreen
 import com.duoc.dsy1105.ui.screens.FeriadosScreen
+import com.duoc.dsy1105.ui.screens.RecuperarPasswordScreen
+import com.duoc.dsy1105.ui.screens.PerfilScreen
 import com.duoc.dsy1105.viewmodel.LoginViewModel
 import com.duoc.dsy1105.viewmodel.FeriadoViewModel
 
@@ -56,6 +58,15 @@ fun AppNav(
             RegistroScreen(
                 navController = navController,
                 viewModel = loginViewModel
+            )
+        }
+        composable("recuperar_password") {
+            RecuperarPasswordScreen(navController)
+        }
+        composable(route = "perfil") {
+            PerfilScreen(
+                navController = navController,
+                loginViewModel = loginViewModel
             )
         }
         composable("home") {

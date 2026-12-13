@@ -82,6 +82,78 @@ class UsuarioRepository(context: Context) {
     //     return null
     // } // fin eliminar
 
+    suspend fun cambiarPasswordPorEmail(
+        email: String,
+        nuevaPassword: String
+    ): String? {
+
+        val usuario = dao.buscarPorEmail(email.trim())
+            ?: return "No existe una cuenta asociada a ese correo"
+
+        if (!usuario.activo) {
+            return "La cuenta se encuentra inactiva"
+        }
+
+        if (nuevaPassword.length < 5) {
+            return "La contraseña debe tener al menos 5 caracteres"
+        }
+
+        dao.actualizar(
+            usuario.copy(
+                clave = nuevaPassword
+            )
+        )
+
+        return null
+    }
+
+    suspend fun actualizarPerfilPropio(
+        usuarioId: Long,
+        nombre: String,
+        email: String,
+        area: String,
+        nuevaClave: String?
+    ): String? {
+
+        val usuario = dao.buscarPorId(usuarioId)
+            ?: return "El usuario no existe"
+
+        if (nombre.isBlank()) {
+            return "El nombre es obligatorio"
+        }
+
+        if (email.isBlank()) {
+            return "El correo es obligatorio"
+        }
+
+        val otroUsuario = dao.buscarPorEmail(email.trim())
+
+        if (otroUsuario != null && otroUsuario.id != usuarioId) {
+            return "El correo ya está registrado"
+        }
+
+        val claveFinal = if (nuevaClave.isNullOrBlank()) {
+            usuario.clave
+        } else {
+            if (nuevaClave.length < 5) {
+                return "La contraseña debe tener al menos 5 caracteres"
+            }
+
+            nuevaClave
+        }
+
+        dao.actualizar(
+            usuario.copy(
+                nombre = nombre.trim(),
+                email = email.trim(),
+                area = area.trim(),
+                clave = claveFinal
+            )
+        )
+
+        return null
+    }
+
     // Solo un supervisor activo puede gestionar usuarios
     private suspend fun validarSolicitante(solicitanteId: Long): String? {
         val solicitante = dao.buscarPorId(solicitanteId)

@@ -163,6 +163,15 @@ fun HomeScreen(
                         }
                     )
                 }
+                NavigationDrawerItem(
+                    icon = { Icon(Icons.Filled.ManageAccounts, contentDescription = null) },
+                    label = { Text("Mi perfil") },
+                    selected = false,
+                    onClick = {
+                        scope.launch { drawerState.close() }
+                        navController.navigate("perfil")
+                    }
+                )
 
                 Divider(modifier = Modifier.padding(vertical = 8.dp))
 

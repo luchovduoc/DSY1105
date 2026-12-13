@@ -136,6 +136,15 @@ fun LoginScreen(
         Spacer(modifier = Modifier.height(8.dp))
 
         TextButton(
+            onClick = { navController.navigate("recuperar_password") },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("¿Olvidaste tu contraseña?")
+        }
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        TextButton(
             onClick = { navController.navigate("registro") },
             modifier = Modifier.fillMaxWidth()
         ) {
