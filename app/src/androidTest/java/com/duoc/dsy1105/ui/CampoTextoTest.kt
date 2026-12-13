@@ -30,7 +30,10 @@ class CampoTextoTest {
                 )
             }
         }
-
-        composeRule.onNodeWithText("El nombre es obligatorio").assertIsDisplayed()
+        composeRule.onNodeWithText("El nombre es obligatorio")
+            .assertIsDisplayed()
     }
+
+
+
 }
