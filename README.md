@@ -1,19 +1,18 @@
-# DSY1105 – Proyecto Semestral
-
+DSY1105 – Proyecto Semestral
 ## Gestión móvil de oportunidades y activaciones corporativas
 
-Aplicación móvil desarrollada para la asignatura **DSY1105 – Aplicaciones Móviles**.
+Aplicación móvil desarrollada para la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles**.
 
 El proyecto permite gestionar oportunidades comerciales, organizaciones, contactos, activaciones y resultados desde una aplicación Android desarrollada con **Kotlin, Jetpack Compose, Material 3 y arquitectura MVVM**.
 
-Además, incorpora persistencia local mediante **Room**, consumo de un microservicio propio mediante **Retrofit + Spring Boot + MongoDB Atlas** y consumo de una **API externa de feriados de Chile**.
+La solución integra persistencia local mediante **Room**, un backend propio desarrollado con **Spring Boot**, persistencia remota en **MongoDB Atlas**, consumo mediante **Retrofit** y una API externa de feriados de Chile.
 
 ---
 
 ## Integrantes
 
-- **María Pía Sepúlveda**
-- **Luis Veas**
+- María Pía Sepúlveda
+- Luis Veas
 
 ---
 
@@ -24,14 +23,17 @@ Además, incorpora persistencia local mediante **Room**, consumo de un microserv
 - Kotlin
 - Jetpack Compose
 - Material 3
-- MVVM
-- StateFlow
+- Arquitectura MVVM
+- State / StateFlow
 - Room
 - Retrofit
 - Coroutines
-- Cámara del dispositivo
+- CameraX
 - FileProvider
+- Activity Result API
 - Lectura y generación de códigos QR
+- AnimatedVisibility
+- animateDpAsState
 
 ## Backend
 
@@ -43,18 +45,19 @@ Además, incorpora persistencia local mediante **Room**, consumo de un microserv
 
 ## Pruebas
 
+- JUnit
 - Kotest
 - MockK
 - Kotlin Coroutines Test
-- Kover
+- Compose UI Test
 
 ---
 
 # Arquitectura
 
-La aplicación utiliza arquitectura **MVVM (Model – View – ViewModel)**.
+La aplicación utiliza arquitectura **MVVM (Model – View – ViewModel)**, separando responsabilidades entre interfaz, lógica de presentación y acceso a datos.
 
-Flujo principal de la aplicación:
+Flujo principal:
 
 ```text
 Pantalla Compose
@@ -92,23 +95,29 @@ Nager.Date API
 
 # Funcionalidades principales
 
-## Autenticación
+## Autenticación y cuenta de usuario
 
 La aplicación permite:
 
 - iniciar sesión;
-- registrar usuarios;
+- registrar nuevos usuarios;
 - validar credenciales;
 - mantener usuarios almacenados localmente;
 - controlar usuarios activos e inactivos;
-- trabajar con distintos perfiles.
+- recuperar y cambiar la contraseña mediante correo registrado;
+- modificar el perfil personal;
+- editar nombre, correo, área y contraseña propia;
+- conservar el rol y estado de cuenta fuera de la edición personal;
+- trabajar con permisos diferenciados según perfil.
 
-Perfiles disponibles:
+### Perfiles disponibles
 
 - Ejecutivo Comercial
 - Supervisor Comercial
 - Gestión de Activaciones
 - Marketing
+
+Las reglas de acceso no dependen únicamente de la interfaz. Los permisos también son validados desde la capa de datos correspondiente.
 
 ---
 
@@ -119,7 +128,7 @@ El módulo de oportunidades permite:
 - crear oportunidades;
 - visualizar oportunidades;
 - editar oportunidades;
-- eliminar oportunidades;
+- eliminar oportunidades cuando corresponde según permisos;
 - modificar su estado;
 - seleccionar prioridad;
 - seleccionar potencial;
@@ -140,7 +149,7 @@ Estados principales:
 
 # Organizaciones
 
-El módulo de organizaciones permite administrar empresas u organizaciones relacionadas con las oportunidades comerciales.
+El módulo permite administrar organizaciones relacionadas con las oportunidades comerciales.
 
 Incluye:
 
@@ -184,7 +193,7 @@ Entre ellas:
 - próxima fecha de seguimiento;
 - observaciones.
 
-El sistema valida que una próxima fecha de seguimiento no sea anterior a la fecha de la acción realizada.
+El sistema valída que una próxima fecha de seguimiento no sea anterior a la fecha de la acción realizada.
 
 ---
 
@@ -198,7 +207,7 @@ El módulo permite:
 - asignar responsables;
 - registrar información de la activación;
 - actualizar activaciones;
-- eliminar registros;
+- eliminar registros cuando corresponde;
 - controlar permisos según perfil.
 
 ---
@@ -217,13 +226,26 @@ Se pueden almacenar:
 
 ---
 
+# Gestión de usuarios
+
+El perfil Supervisor Comercial puede gestionar las cuentas del sistema.
+
+Entre las funciones implementadas se encuentran:
+
+- consultar usuarios;
+- cambiar perfiles;
+- activar o desactivar cuentas;
+- impedir que el sistema quede sin un supervisor activo.
+
+El usuario común puede modificar sus propios datos mediante **Mi perfil**, pero no puede cambiar por sí mismo su rol ni el estado de su cuenta.
+
+---
+
 # Catálogo remoto de eventos
 
 La aplicación incorpora un catálogo de eventos almacenado en **MongoDB Atlas**.
 
 La comunicación se realiza mediante un microservicio desarrollado con **Spring Boot**.
-
-Arquitectura:
 
 ```text
 Aplicación Android
@@ -235,9 +257,9 @@ Spring Boot REST API
  MongoDB Atlas
 ```
 
-Desde la aplicación es posible realizar operaciones CRUD remotas.
+Desde la aplicación se realizan operaciones CRUD remotas.
 
-## Operaciones implementadas
+## Endpoints implementados
 
 ### Consultar eventos
 
@@ -276,39 +298,13 @@ X-Perfil
 X-Usuario-Id
 ```
 
-para identificar al usuario que realiza la operación.
-
----
-
-# Permisos del catálogo remoto
-
-## Ejecutivo Comercial
-
-Puede:
-
-- consultar;
-- crear;
-- editar.
-
-## Supervisor Comercial
-
-Puede:
-
-- consultar;
-- editar;
-- eliminar.
-
-## Gestión de Activaciones
-
-Puede:
-
-- consultar.
+Para identificar al usuario que realiza la operación y aplicar las reglas de autorización.
 
 ---
 
 # MongoDB Atlas
 
-El microservicio utiliza MongoDB Atlas como base de datos remota.
+El microservicio utiliza **MongoDB Atlas** como base de datos remota.
 
 Base utilizada:
 
@@ -323,6 +319,14 @@ eventos
 ```
 
 La URI de conexión se mantiene fuera del repositorio público mediante configuración local.
+
+El backend utiliza:
+
+```text
+backend/src/main/resources/application-local.properties
+```
+
+Las credenciales privadas y la URI de MongoDB Atlas no se publican en GitHub.
 
 ---
 
@@ -340,7 +344,7 @@ Nager.Date Public Holidays API
 
 La aplicación consulta los feriados oficiales de Chile.
 
-Ejemplo conceptual:
+Ejemplo:
 
 ```http
 GET /api/v3/PublicHolidays/2026/CL
@@ -350,11 +354,9 @@ Esta información se utiliza como apoyo para la planificación de eventos y opor
 
 La API externa se consume directamente desde Android mediante Retrofit.
 
----
+## Diferencia entre servicios
 
-# Diferencia entre microservicio propio y API externa
-
-## Microservicio propio
+### Microservicio propio
 
 ```text
 Android → Retrofit → Spring Boot → MongoDB Atlas
@@ -365,38 +367,52 @@ El equipo controla:
 - backend;
 - endpoints;
 - reglas de negocio;
-- base de datos.
+- persistencia remota.
 
-## API externa
+### API externa
 
 ```text
 Android → Retrofit → Nager.Date
 ```
 
-Es un servicio externo utilizado únicamente como fuente de información.
+Es un servicio público externo utilizado como fuente de información.
 
 ---
 
 # Recursos nativos
 
+La aplicación integra recursos nativos del dispositivo y gestiona sus permisos en tiempo de ejecución.
+
 ## Cámara
 
-La aplicación utiliza la cámara del dispositivo para registrar fotografías como evidencia.
+La cámara se utiliza para registrar evidencia fotográfica.
 
 Tecnologías utilizadas:
 
-- permisos Android;
+- permiso `CAMERA`;
+- CameraX;
 - FileProvider;
 - Activity Result API;
-- TakePicture.
+- `TakePicture()`.
+
+## Código QR
+
+La aplicación incorpora lectura y generación de códigos QR como recurso complementario.
+
+El lector utiliza CameraX y la cámara trasera vinculada al ciclo de vida de la aplicación.
 
 ---
 
-# Código QR
+# Animaciones
 
-La aplicación incorpora funcionalidades relacionadas con códigos QR.
+La aplicación incorpora animaciones funcionales para mejorar la retroalimentación visual.
 
-Permite utilizar QR como recurso complementario dentro del sistema móvil.
+Entre las implementaciones utilizadas se encuentran:
+
+- `AnimatedVisibility` en formularios;
+- `animateDpAsState` en componentes de la pantalla de oportunidades.
+
+Estas animaciones permiten mostrar cambios de estado de manera más fluida y evitar transiciones visuales bruscas.
 
 ---
 
@@ -416,85 +432,45 @@ Screen
 
 La información almacenada localmente permanece disponible después de cerrar y volver a abrir la aplicación.
 
----
-
-# Pruebas unitarias
-
-Las pruebas unitarias de la aplicación utilizan:
-
-- Kotest;
-- MockK;
-- Coroutines Test;
-- Kover.
-
-Se prueban principalmente las capas:
-
-```text
-ViewModel
-Repository
-```
-
-Entre los componentes cubiertos se encuentran:
-
-- LoginViewModel
-- OportunidadViewModel
-- ContactoViewModel
-- OrganizacionViewModel
-- ActivacionViewModel
-- ResultadoViewModel
-- SeguimientoViewModel
-- FeriadoViewModel
-- UsuariosViewModel
-
-También se validan:
-
-- formularios;
-- reglas de negocio;
-- validaciones;
-- errores de Repository;
-- operaciones CRUD;
-- estados exitosos;
-- estados de error.
-
-## Cobertura
-
-La cobertura se mide mediante **Kover**.
-
-Estado durante la etapa final de QA:
-
-```text
-Cobertura en actualización.
-```
-
-Este valor debe reemplazarse por el porcentaje final obtenido antes de cerrar la entrega.
-
-Para ejecutar la cobertura:
-
-```powershell
-.\gradlew :app:koverLogDebug --no-daemon
-```
-
-Para generar el informe HTML:
-
-```powershell
-.\gradlew :app:koverHtmlReportDebug --no-daemon
-```
-
-Informe:
-
-```text
-app/build/reports/kover/htmlDebug/index.html
-```
+La recuperación de contraseña y la modificación de perfil reutilizan esta persistencia local mediante `UsuarioDao` y `UsuarioRepository`.
 
 ---
 
-# Ejecutar pruebas Android
+# Pruebas
 
-Desde la raíz del proyecto:
+Para la demostración final se dejaron verificadas dos pruebas de interfaz y dos pruebas de ViewModel.
+
+## Pruebas UI / View
+
+- `CampoTextoTest`
+- `CatalogoScreenTest`
+
+## Pruebas ViewModel
+
+- `CatalogoViewModelTest`
+- `EventoViewModelTest`
+
+Las pruebas utilizan herramientas como JUnit, Kotest, MockK, Coroutines Test y Compose UI Test según corresponda.
+
+### Ejecutar `CatalogoViewModelTest`
 
 ```powershell
-.\gradlew :app:testDebugUnitTest --no-daemon
+.\gradlew.bat testDebugUnitTest --tests "com.duoc.dsy1105.viewmodel.CatalogoViewModelTest"
 ```
+
+### Ejecutar `EventoViewModelTest`
+
+```powershell
+.\gradlew.bat testDebugUnitTest --tests "com.duoc.dsy1105.viewmodel.EventoViewModelTest"
+```
+
+Durante la validación final ambos comandos terminaron con:
+
+```text
+BUILD SUCCESSFUL
+```
+
+Los tests instrumentados fueron validados utilizando un emulador **Pixel 8 API 34**.
 
 ---
 
@@ -502,13 +478,13 @@ Desde la raíz del proyecto:
 
 El backend cuenta con pruebas automatizadas.
 
-También se incluye un script para facilitar su ejecución:
+También se incluye:
 
 ```text
 EJECUTAR_TESTS_BACKEND.bat
 ```
 
-Resultado validado durante QA:
+Resultado de referencia validado durante QA:
 
 ```text
 Tests run: 5
@@ -520,37 +496,56 @@ BUILD SUCCESS
 
 ---
 
-# Ejecutar backend
+# Compatibilidad Java
 
-Existe un archivo de apoyo:
+El proyecto fue validado con **Java 25**.
+
+Prueba realizada con:
+
+```text
+Eclipse Temurin 25.0.2 LTS
+Gradle 9.2.1
+```
+
+La aplicación Android fue compilada utilizando Java 25 y finalizó correctamente con:
+
+```text
+BUILD SUCCESSFUL
+```
+
+El backend Spring Boot también fue compilado con Java 25 mediante Maven Wrapper y finalizó con:
+
+```text
+BUILD SUCCESS
+```
+
+El proyecto mantiene compatibilidad con Java 21 o superior dentro del entorno configurado.
+
+---
+
+# Ejecutar el backend
+
+Desde la raíz del proyecto puede utilizarse:
 
 ```text
 INICIAR_BACKEND.bat
 ```
 
-También puede iniciarse manualmente desde la carpeta del backend utilizando Maven Wrapper.
+También puede iniciarse manualmente:
 
-**Java:** el backend y la compilación de la app funcionan con **Java 21 o superior** (probado con 21 y 25).
-`INICIAR_BACKEND.bat` y `EJECUTAR_TESTS_BACKEND.bat` buscan solos un JDK adecuado (`BUSCAR_JAVA.bat`): primero el que ya
-esté en `JAVA_HOME`, luego la carpeta `.jdks`, el JDK de Android Studio y las instalaciones habituales.
-
-El backend necesita el archivo local:
-
-```text
-backend/src/main/resources/application-local.properties
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
 ```
 
-con la configuración privada de MongoDB Atlas.
-
-Las credenciales y URI privadas no se almacenan en GitHub.
-
-Cuando el backend se inicia correctamente debe aparecer:
+Cuando el backend inicia correctamente debe aparecer:
 
 ```text
+Tomcat started on port 8080
 Started BackendApplicationKt
 ```
 
-El catálogo puede verificarse desde:
+El catálogo puede comprobarse desde el computador mediante:
 
 ```text
 http://localhost:8080/eventos
@@ -558,13 +553,47 @@ http://localhost:8080/eventos
 
 ---
 
+# Ejecución con emulador Android
+
+La configuración utilizada para la evaluación final es:
+
+```text
+Pixel 8
+Android 14
+API 34
+x86_64
+Google APIs
+```
+
+El emulador Android accede al backend que se ejecuta en el computador mediante:
+
+```text
+http://10.0.2.2:8080/
+```
+
+Esta dirección se encuentra configurada en `RetrofitInstance.kt`.
+
+## Flujo recomendado
+
+1. Abrir el proyecto en Android Studio.
+2. Levantar Spring Boot.
+3. Esperar `Started BackendApplicationKt`.
+4. Iniciar el emulador Pixel 8 API 34.
+5. Ejecutar la aplicación.
+6. Iniciar sesión.
+7. Abrir el catálogo remoto.
+8. Verificar datos provenientes de MongoDB Atlas.
+9. Abrir Feriados de Chile.
+10. Verificar el consumo de Nager.Date.
+11. Ejecutar una prueba unitaria.
+
+---
+
 # Ejecución con teléfono físico
 
-Para las pruebas se utilizó un dispositivo Android físico.
+Para utilizar un teléfono físico puede emplearse ADB Reverse:
 
-La aplicación se conecta al backend local mediante:
-
-```bash
+```powershell
 adb reverse tcp:8080 tcp:8080
 ```
 
@@ -574,55 +603,39 @@ También se incluye:
 CONECTAR_TELEFONO.bat
 ```
 
-para simplificar esta configuración.
-
-La aplicación Android utiliza como dirección local del backend:
+En ese escenario la URL del backend debe apuntar a:
 
 ```text
 http://127.0.0.1:8080/
 ```
 
-Gracias a `adb reverse`, esta dirección permite que el teléfono acceda al Spring Boot que se está ejecutando en el computador.
+La configuración final destinada al examen con emulador utiliza `10.0.2.2`.
 
 ---
 
 # APK Release firmado
 
-El proyecto genera una versión Release firmada de la aplicación.
+El proyecto dispone de configuración para generar una versión Release firmada.
 
-APK generado:
+Ruta de salida:
 
 ```text
 app/build/outputs/apk/release/app-release.apk
 ```
 
-La firma fue realizada mediante un archivo:
+La firma utiliza un archivo `.jks`.
 
-```text
-.jks
-```
+Las contraseñas privadas de firma no se publican en el repositorio.
 
-El archivo de firma y su configuración forman parte de la preparación de entrega.
+La firma del APK fue verificada mediante `apksigner` y utiliza Android Signature Scheme v2.
 
-Las contraseñas privadas de firma **no se publican en el repositorio**.
-
-## Verificación
-
-La firma del APK fue comprobada mediante `apksigner`.
-
-El APK utiliza firma Android v2.
-
-SHA-256 del APK validado durante QA:
-
-```text
-5599CC2FF456EF11C0BECFA2961367E28D92EB4D3B9371A275981967FED596DD
-```
+> Antes de una entrega definitiva, el APK Release debe generarse nuevamente si hubo modificaciones posteriores en el código fuente, para asegurar que el binario corresponda exactamente a la última versión del proyecto.
 
 ---
 
 # Usuarios de demostración
 
-Para facilitar la revisión se encuentran disponibles usuarios de prueba.
+En una instalación limpia se encuentran disponibles las siguientes cuentas académicas:
 
 ## Supervisor Comercial
 
@@ -652,7 +665,48 @@ marketing@agencia.cl
 12345
 ```
 
-Estas cuentas corresponden únicamente a datos de demostración académica.
+Estas cuentas se utilizan únicamente como datos de demostración académica.
+
+La contraseña puede modificarse mediante la opción **¿Olvidaste tu contraseña?** de la pantalla de inicio de sesión.
+
+---
+
+# Recuperación de contraseña
+
+Desde la pantalla de Login se encuentra disponible:
+
+```text
+¿Olvidaste tu contraseña?
+```
+
+El flujo permite:
+
+1. ingresar el correo registrado;
+2. ingresar una nueva contraseña;
+3. confirmar la contraseña;
+4. validar que la cuenta exista y esté activa;
+5. guardar la nueva contraseña mediante Room;
+6. volver al Login e iniciar sesión con la nueva clave.
+
+---
+
+# Mi perfil
+
+Todos los perfiles pueden acceder a **Mi perfil** desde el menú lateral.
+
+El usuario puede modificar:
+
+- nombre;
+- correo;
+- área;
+- contraseña.
+
+El usuario no puede modificar desde esta pantalla:
+
+- su rol;
+- el estado activo/inactivo de su cuenta.
+
+Estas operaciones permanecen bajo las reglas de administración correspondientes.
 
 ---
 
@@ -666,7 +720,7 @@ https://github.com/luchovduoc/DSY1105
 
 El desarrollo se realizó mediante control de versiones Git y GitHub.
 
-El historial permite identificar los cambios realizados durante el desarrollo del proyecto.
+El historial permite identificar cambios, integración de funcionalidades, correcciones y trabajo colaborativo.
 
 ---
 
@@ -687,26 +741,26 @@ El tablero sirve como evidencia del proceso de planificación y trabajo colabora
 
 # Flujo de demostración recomendado
 
-Durante la revisión del proyecto puede demostrarse el siguiente flujo:
-
 ```text
-1. Iniciar Spring Boot
-2. Verificar GET /eventos
-3. Conectar teléfono mediante ADB
-4. Iniciar la aplicación
-5. Iniciar sesión
-6. Mostrar funcionalidades locales
-7. Abrir catálogo remoto
-8. Crear evento
-9. Editar evento
-10. Verificar cambio en backend/MongoDB
-11. Eliminar evento
-12. Abrir feriados de Chile
-13. Mostrar consumo de API externa
-14. Ejecutar pruebas unitarias
-15. Mostrar cobertura Kover
-16. Mostrar APK firmado
-17. Mostrar GitHub y Trello
+1. Abrir Android Studio
+2. Iniciar Spring Boot
+3. Esperar Started BackendApplicationKt
+4. Iniciar Pixel 8 API 34
+5. Ejecutar la aplicación
+6. Iniciar sesión
+7. Mostrar permisos según perfil
+8. Mostrar Mi perfil
+9. Mostrar recuperación de contraseña si se solicita
+10. Abrir catálogo remoto
+11. Mostrar datos de MongoDB Atlas
+12. Crear / editar / eliminar un evento según permisos
+13. Abrir Feriados de Chile
+14. Mostrar API externa Nager.Date
+15. Mostrar recursos nativos
+16. Mostrar una animación
+17. Ejecutar EventoViewModelTest
+18. Mostrar APK firmado
+19. Mostrar GitHub y Trello
 ```
 
 ---
@@ -715,33 +769,46 @@ Durante la revisión del proyecto puede demostrarse el siguiente flujo:
 
 El proyecto evita almacenar en el repositorio público:
 
-- contraseñas privadas;
-- URI de MongoDB Atlas;
-- passwords del JKS;
+- URI privada de MongoDB Atlas;
+- credenciales privadas de base de datos;
+- contraseñas del archivo JKS;
 - información sensible de configuración.
 
 Los valores privados se mantienen en archivos locales excluidos del control de versiones.
 
+Las cuentas de demostración y sus claves simples existen exclusivamente para el contexto académico del proyecto.
+
 ---
 
-# Estado del proyecto
+# Estado final del proyecto
 
-Proyecto preparado para la entrega final de **DSY1105 – Aplicaciones Móviles**.
+Proyecto preparado para la evaluación final de **DSY1105 – Desarrollo de Aplicaciones Móviles**.
 
 Incluye:
 
 - aplicación Android funcional;
 - arquitectura MVVM;
-- persistencia Room;
+- Material Design 3;
+- cuatro perfiles diferenciados;
+- login y registro;
+- recuperación de contraseña;
+- modificación de perfil;
+- persistencia local Room;
 - recursos nativos;
+- animaciones funcionales;
 - CRUD local;
-- microservicio Spring Boot;
+- backend Spring Boot;
 - MongoDB Atlas;
 - CRUD remoto;
-- API externa;
+- API externa Nager.Date;
 - Retrofit;
-- pruebas unitarias;
-- cobertura Kover;
+- pruebas UI y ViewModel;
+- compatibilidad validada con Java 25;
 - APK Release firmado;
 - GitHub;
 - Trello.
+  """
+
+out = Path("/mnt/data/README_FINAL_DSY1105.md")
+out.write_text(readme, encoding="utf-8")
+print(out)
