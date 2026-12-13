@@ -106,6 +106,11 @@ class LoginViewModel @JvmOverloads constructor(
         _registroEstado.value = RegistroUiState()
     } // fin cerrarSesion
 
+    // Actualiza los datos de la sesion cuando el usuario edita su perfil
+    fun actualizarSesion(nombre: String, email: String, area: String) {
+        _usuario.value = _usuario.value?.copy(nombre = nombre, email = email, area = area)
+    } // fin actualizarSesion
+
     // ---------- Registro ----------
 
     fun onRegistroNombreChange(v: String) =

@@ -131,6 +131,10 @@ fun PerfilScreen(
                             nuevaClave = nuevaClave.ifBlank { null }
                         )
 
+                        if (error == null) {
+                            loginViewModel.actualizarSesion(nombre.trim(), email.trim(), area.trim())
+                        }
+
                         mensaje = error ?: "Perfil actualizado correctamente"
                     }
                 },
