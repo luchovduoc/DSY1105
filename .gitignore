@@ -25,3 +25,6 @@ keystore.properties
 # Archivos auxiliares generados con el APK release
 app/release/baselineProfiles/
 app/release/output-metadata.json
+
+# Configuración de firma requerida para la EFT
+!keystore.properties
